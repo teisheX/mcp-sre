@@ -1,0 +1,48 @@
+{
+  "name": "mcp-sre-vue",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4174 --strictPort",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write src tests scripts *.ts *.json index.html",
+    "format:check": "prettier --check src tests scripts *.ts *.json index.html",
+    "prepare:css": "node scripts/prepare-bootstrap.mjs",
+    "predev": "npm run prepare:css",
+    "prebuild": "npm run prepare:css",
+    "capture:visual": "playwright test --config playwright.visual.config.ts"
+  },
+  "dependencies": {
+    "vue": "3.5.44",
+    "vue-router": "4.6.3",
+    "bootstrap": "5.3.8",
+    "lucide-vue-next": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.5",
+    "@vitejs/plugin-vue": "5.2.4",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.1.1",
+    "tailwindcss": "4.1.16",
+    "@tailwindcss/vite": "4.1.16",
+    "vitest": "4.1.12",
+    "@vue/test-utils": "2.4.6",
+    "jsdom": "26.1.0",
+    "@playwright/test": "1.56.1",
+    "eslint": "9.39.1",
+    "@eslint/js": "9.39.1",
+    "eslint-plugin-vue": "10.5.1",
+    "typescript-eslint": "8.46.2",
+    "prettier": "3.6.2",
+    "@types/node": "22.18.12"
+  }
+}

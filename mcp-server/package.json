@@ -1,0 +1,18 @@
+{
+  "name": "mcp-sre",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start:rest": "node server.js",
+    "start:mcp": "node mcp-server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "axios": "^1.16.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "groq-sdk": "^1.1.2",
+    "lucide-react": "^1.14.0",
+    "recharts": "^3.8.1"
+  }
+}
