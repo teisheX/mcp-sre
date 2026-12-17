@@ -2,6 +2,8 @@
 
 # MCP SRE
 
+[![CI](https://github.com/teisheX/mcp-sre/actions/workflows/ci.yml/badge.svg)](https://github.com/teisheX/mcp-sre/actions/workflows/ci.yml)
+
 **Observabilidade de servidores Linux com diagnóstico assistido por IA**
 
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
