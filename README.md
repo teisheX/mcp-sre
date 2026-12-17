@@ -32,6 +32,36 @@ Projeto do meu TCC em Sistemas de Informação (UEG). Começou em Node + React e
 | 🔒 **Ações controladas** | Só comandos em allowlist, com histórico de execução |
 | 🔑 **Autenticação** | JWT + bcrypt, usuários em PostgreSQL |
 
+## Como funciona, na prática
+
+1. **Coleta.** O backend lê CPU, memória, disco e serviços do servidor (ou consulta o Prometheus) em intervalos configuráveis.
+2. **Detecção.** Quando algo sai do esperado, vira um alerta e é registrado como incidente, com deduplicação para o mesmo problema não se repetir.
+3. **Diagnóstico.** O contexto do incidente vai para o LLM (Groq ou OpenAI), que devolve a causa provável e o que verificar.
+4. **Decisão.** A pessoa lê o diagnóstico no painel e escolhe: aprovar, resolver, ignorar ou pedir outra análise.
+5. **Ação.** Se houver algo a executar, só pode ser um item do catálogo de ações. O LLM não escreve comando livre no servidor.
+
+### Exemplos de ações do catálogo
+
+| Ação | Comando por trás | Risco |
+|:--|:--|:-:|
+| Verificar uso de disco | `df -h` | baixo |
+| Verificar memória | `free -m` | baixo |
+| Verificar portas abertas | `ss -tulpn` | baixo |
+| Status do Nginx | `systemctl status nginx` | baixo |
+| Status dos processos | `pm2 status` | baixo |
+
+## Telas
+
+| Tela | Para que serve |
+|:--|:--|
+| Dashboard | Saúde geral do servidor e gráficos |
+| Serviços | O que está de pé e o que caiu |
+| Alertas | O que disparou agora |
+| Incidentes | Histórico e decisão sobre cada problema |
+| Assistente | Chat com a IA sobre o servidor |
+| Ações | Catálogo de comandos permitidos |
+| Prometheus | Targets, regras e consultas |
+
 ## Arquitetura
 
 ```mermaid
